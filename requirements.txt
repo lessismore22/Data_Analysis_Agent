@@ -1,0 +1,16 @@
+# LLM Integration
+groq
+
+# Environment Variables
+python-dotenv
+
+# Data Processing
+pandas
+numpy
+pyarrow
+
+# Database
+duckdb
+
+# Data Validation and Schemas
+pydantic
