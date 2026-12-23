@@ -6,10 +6,12 @@ from dotenv import load_dotenv, find_dotenv
 def load_env():
     _ = load_dotenv(find_dotenv(), override=True)
 
-# def get_openai_api_key():
-#     load_env()
-#     openai_api_key = os.getenv("OPENAI_API_KEY")
-#     return openai_api_key
+def get_openai_api_key():
+    load_env()
+    return os.getenv("GROQ_API_KEY")
+
+def get_openai_base_url():
+    return "https://api.groq.com/openai/v1"
 
 def get_groq_api_key():
     load_env()
@@ -26,6 +28,8 @@ def get_db_connection(file_path, table_name="sales"):
     con.execute(
         f"CREATE VIEW {table_name} AS SELECT * FROM read_parquet('{file_path}')"
     )
+
+    return con
 
 def get_phoenix_endpoint():
     load_env()
